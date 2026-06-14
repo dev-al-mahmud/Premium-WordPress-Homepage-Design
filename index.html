@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My World Guru | Bespoke Santorini Travel Design & Concierge Planning</title>
+<meta name="description" content="Bespoke Santorini travel design and personalized trip planning. Curated experiences, insider recommendations, and local expertise for your perfect journey.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1a1a1a;
+    line-height: 1.6;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ---------- HEADER ---------- */
+  .header {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    z-index: 1000;
+    transition: all 0.3s ease;
+  }
+  .nav {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 32px;
+  }
+  .logo img { height: 44px; width: auto; }
+  .nav-links { display: flex; gap: 36px; align-items: center; list-style: none; }
+  .nav-links a {
+    font-size: 14px; font-weight: 400;
+    color: #1a1a1a; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #b8945c; }
+  .cta-btn {
+    background: #ff0303; color: #fff;
+    padding: 12px 26px; border-radius: 2px;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 1.2px; text-transform: uppercase;
+    border: none; cursor: pointer;
+    transition: background 0.25s;
+  }
+  .cta-btn:hover { background: #b8945c; color: #fff; }
+  .menu-toggle {
+    display: none; background: none; border: none;
+    cursor: pointer; padding: 8px;
+  }
+  .menu-toggle span {
+    display: block; width: 24px; height: 2px;
+    background: #1a1a1a; margin: 5px 0;
+    transition: 0.3s;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.45)),
+      url('https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; color: #fff;
+    padding: 120px 24px 80px;
+  }
+  .hero-inner { max-width: 880px; }
+  .hero-eyebrow {
+    font-size: 12px; letter-spacing: 4px;
+    text-transform: uppercase; margin-bottom: 24px;
+    color: #e9d8b9; font-weight: 700;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 6vw, 64px);
+    font-weight: 400; line-height: 1.15;
+    margin-bottom: 24px; letter-spacing: -0.5px;
+  }
+  .hero p {
+    font-size: clamp(15px, 1.6vw, 18px);
+    max-width: 680px; margin: 0 auto 40px;
+    opacity: 0.95; line-height: 1.7;
+  }
+  .hero-buttons {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: #b8945c; color: #fff;
+    padding: 18px 38px; border-radius: 2px;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    border: none; cursor: pointer;
+    transition: background 0.25s;
+  }
+  .btn-primary:hover { background: #a07e48; }
+  .btn-outline {
+    background: transparent; color: #fff;
+    padding: 18px 38px; border: 1.5px solid #fff;
+    border-radius: 2px; font-size: 13px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .btn-outline:hover { background: #fff; color: #1a1a1a; }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 100px 24px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 4px;
+    text-transform: uppercase; color: #b8945c;
+    font-weight: 700; margin-bottom: 16px;
+    text-align: center;
+  }
+  .section-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 400; text-align: center;
+    margin-bottom: 18px; letter-spacing: -0.5px;
+    color: #1a1a1a;
+  }
+  .section-subtitle {
+    text-align: center; max-width: 640px;
+    margin: 0 auto 64px; color: #555;
+    font-size: 16px; line-height: 1.7;
+  }
+
+  /* ---------- WHY CHOOSE ---------- */
+  .why { background: #fafaf7; }
+  .why-grid {
+    display: grid; gap: 32px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .why-card {
+    background: #fff; padding: 44px 32px;
+    text-align: center; border: 1px solid #efece4;
+    transition: all 0.25s;
+  }
+  .why-card:hover { border-color: #b8945c; transform: translateY(-4px); }
+  .why-icon {
+    width: 56px; height: 56px;
+    border: 1.5px solid #b8945c;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    color: #b8945c; font-size: 22px;
+  }
+  .why-card h3 {
+    font-size: 18px; font-weight: 700;
+    margin-bottom: 14px; color: #1a1a1a;
+  }
+  .why-card p {
+    color: #666; font-size: 14px; line-height: 1.7;
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps-grid {
+    display: grid; gap: 32px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .step {
+    text-align: center; padding: 32px 20px;
+    position: relative;
+  }
+  .step-number {
+    width: 64px; height: 64px;
+    background: #1a1a1a; color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 20px; font-weight: 700;
+  }
+  .step h3 {
+    font-size: 17px; font-weight: 700;
+    margin-bottom: 12px; color: #1a1a1a;
+  }
+  .step p { color: #666; font-size: 14px; }
+
+  /* ---------- EXPERIENCES ---------- */
+  .experiences { background: #fafaf7; }
+  .exp-grid {
+    display: grid; gap: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  .exp-card {
+    background: #fff;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .exp-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .exp-img {
+    height: 240px;
+    background-size: cover; background-position: center;
+  }
+  .exp-content { padding: 28px 26px; }
+  .exp-content h3 {
+    font-size: 19px; font-weight: 700;
+    margin-bottom: 10px; color: #1a1a1a;
+  }
+  .exp-content p {
+    color: #666; font-size: 14px; line-height: 1.7;
+  }
+
+  /* ---------- SERVICE LEVELS ---------- */
+  .tiers-grid {
+    display: grid; gap: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .tier {
+    border: 1px solid #e8e4d8;
+    padding: 44px 32px;
+    background: #fff;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .tier:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .tier.featured {
+    border-color: #b8945c;
+    border-width: 2px;
+    background: linear-gradient(180deg, #fffdf8 0%, #fff 100%);
+  }
+  .tier-badge {
+    position: absolute; top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: #b8945c; color: #fff;
+    padding: 6px 18px; font-size: 10px;
+    letter-spacing: 2px; font-weight: 700;
+    text-transform: uppercase;
+  }
+  .tier-name {
+    font-size: 13px; letter-spacing: 3px;
+    text-transform: uppercase; color: #b8945c;
+    font-weight: 700; margin-bottom: 8px;
+  }
+  .tier-title {
+    font-size: 24px; font-weight: 400;
+    margin-bottom: 24px; color: #1a1a1a;
+  }
+  .tier ul { list-style: none; margin-bottom: 8px; }
+  .tier ul li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0ede4;
+    color: #444; font-size: 14px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .tier ul li:before {
+    content: "✓"; color: #b8945c;
+    font-weight: 700; flex-shrink: 0;
+  }
+  .tier ul li:last-child { border-bottom: none; }
+
+  /* ---------- LEAD FORM ---------- */
+  .lead {
+    background:
+      linear-gradient(rgba(26,26,26,0.85), rgba(26,26,26,0.9)),
+      url('https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=2000&q=80') center/cover fixed;
+    color: #fff;
+  }
+  .lead .section-title { color: #fff; }
+  .lead .section-eyebrow { color: #e9d8b9; }
+  .lead .section-subtitle { color: rgba(255,255,255,0.85); }
+  .lead-form {
+    max-width: 720px; margin: 0 auto;
+    background: #fff; padding: 48px;
+    color: #1a1a1a;
+  }
+  .form-grid {
+    display: grid; gap: 20px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-group { display: flex; flex-direction: column; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    font-size: 12px; letter-spacing: 1.5px;
+    text-transform: uppercase; font-weight: 700;
+    margin-bottom: 10px; color: #555;
+  }
+  .form-group input,
+  .form-group select {
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    background: #fafafa;
+    font-size: 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    transition: all 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus {
+    outline: none; border-color: #b8945c;
+    background: #fff;
+  }
+  .form-submit {
+    width: 100%; padding: 18px;
+    background: #1a1a1a; color: #fff;
+    border: none; font-size: 13px;
+    font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; cursor: pointer;
+    margin-top: 8px; transition: background 0.25s;
+  }
+  .form-submit:hover { background: #b8945c; }
+  .form-note {
+    font-size: 12px; color: #888;
+    text-align: center; margin-top: 18px;
+  }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta {
+    text-align: center;
+    background: #fafaf7;
+  }
+  .final-cta h2 {
+    font-size: clamp(30px, 4.5vw, 48px);
+    font-weight: 400; margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+  .final-cta p {
+    font-size: 17px; color: #555;
+    max-width: 620px; margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: #1a1a1a; color: #aaa;
+    padding: 50px 24px 30px;
+    text-align: center;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-logo img { height: 50px; margin: 0 auto 24px; }
+  .socials {
+    display: flex; gap: 18px; justify-content: center;
+    margin-bottom: 28px;
+  }
+  .socials a {
+    width: 38px; height: 38px;
+    border: 1px solid #444; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #aaa; font-size: 14px;
+    transition: all 0.2s;
+  }
+  .socials a:hover { border-color: #b8945c; color: #b8945c; }
+  .footer-bottom {
+    border-top: 1px solid #2a2a2a;
+    padding-top: 24px;
+    font-size: 12px;
+    display: flex; flex-wrap: wrap;
+    justify-content: center; gap: 20px;
+    letter-spacing: 0.5px;
+  }
+  .footer-bottom a:hover { color: #b8945c; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px) {
+    .menu-toggle { display: block; }
+    .nav-links {
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: #fff; flex-direction: column;
+      padding: 24px; gap: 20px;
+      border-bottom: 1px solid #eee;
+      display: none;
+    }
+    .nav-links.active { display: flex; }
+    .nav { padding: 14px 20px; }
+    section { padding: 70px 20px; }
+    .lead-form { padding: 32px 24px; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .hero { padding: 110px 18px 60px; }
+    .btn-primary, .btn-outline { padding: 16px 28px; width: 100%; }
+    .hero-buttons { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <nav class="nav">
+    <a href="#" class="logo"><img src="https://i.postimg.cc/wMn1zPLW/myworldguru1.png" alt="My World Guru"></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#experiences">Experiences</a></li>
+      <li><a href="#tiers">Service Levels</a></li>
+      <li><a href="#plan" class="cta-btn">Start Planning</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Bespoke Santorini Travel Design</div>
+    <h1>Design Your Perfect Santorini Journey</h1>
+    <p>Personalized travel planning, insider recommendations, curated experiences, and local expertise designed around your travel style.</p>
+    <div class="hero-buttons">
+      <a href="#plan" class="btn-primary">Start Planning Your Journey</a>
+      <a href="#why" class="btn-outline">Why My World Guru</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-eyebrow">Why Choose Us</div>
+    <h2 class="section-title">Why Choose My World Guru</h2>
+    <p class="section-subtitle">A curated, deeply personal approach to Santorini travel — built on local knowledge, trusted relationships, and a commitment to your experience.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">✦</div>
+        <h3>Personalized Travel Design</h3>
+        <p>Every itinerary is crafted around your travel style, preferences, and pace — never templated, never rushed, always uniquely yours.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">◈</div>
+        <h3>Local Santorini Expertise</h3>
+        <p>Genuine insider knowledge of hidden villages, family-owned wineries, and authentic moments most travelers never discover.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">❖</div>
+        <h3>Curated Experiences</h3>
+        <p>Handpicked stays, private yacht journeys, and exclusive culinary moments designed exclusively for discerning travelers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="section-eyebrow">The Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">A simple, refined four-step process designed to bring your dream Santorini journey to life with effortless precision.</p>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Share Your Vision</h3>
+        <p>Tell us about your travel style, interests, and what makes a journey unforgettable for you.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>Meet Your Santorini Guru</h3>
+        <p>Connect with a dedicated local expert who understands the island intimately and crafts around you.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Receive Your Personalized Plan</h3>
+        <p>A thoughtful, day-by-day itinerary with insider details, reservations, and tailored recommendations.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">04</div>
+        <h3>Enjoy Your Journey</h3>
+        <p>Travel with confidence, supported by local guidance every step of your Santorini experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="experiences" id="experiences">
+  <div class="container">
+    <div class="section-eyebrow">Curated By Locals</div>
+    <h2 class="section-title">Curated Experiences</h2>
+    <p class="section-subtitle">Discover Santorini through carefully designed experiences — from private moments on the Aegean to intimate cultural encounters.</p>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-img" style="background-image:url('https://images.unsplash.com/photo-1530541930197-ff16ac917b0e?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="exp-content">
+          <h3>Private Yacht Experiences</h3>
+          <p>Sail the caldera in privacy aboard handpicked vessels, with sunset anchorages and curated onboard dining.</p>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-img" style="background-image:url('https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="exp-content">
+          <h3>Wine & Gastronomy</h3>
+          <p>Intimate tastings at boutique Assyrtiko wineries and private chef experiences featuring authentic Cycladic flavors.</p>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-img" style="background-image:url('https://images.unsplash.com/photo-1601581875309-fafbf2d3ed3a?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="exp-content">
+          <h3>Hidden Villages</h3>
+          <p>Explore lesser-known corners of the island — Pyrgos, Megalochori, and Emporio — far from the crowds.</p>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-img" style="background-image:url('https://images.unsplash.com/photo-1601233749202-95d04d5b3c00?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="exp-content">
+          <h3>Beach Experiences</h3>
+          <p>Access pristine volcanic shorelines, secluded coves, and elevated beach club arrangements tailored to your taste.</p>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-img" style="background-image:url('https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="exp-content">
+          <h3>Cultural Discovery</h3>
+          <p>Private archaeological tours, traditional craft visits, and meaningful encounters with Santorini's living heritage.</p>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-img" style="background-image:url('https://images.unsplash.com/photo-1612698093158-e07ac200d44e?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="exp-content">
+          <h3>Premium Transfers</h3>
+          <p>Seamless private transportation by luxury vehicle or helicopter, with discreet, professional service throughout.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE LEVELS -->
+<section id="tiers">
+  <div class="container">
+    <div class="section-eyebrow">Service Levels</div>
+    <h2 class="section-title">Choose Your Level of Service</h2>
+    <p class="section-subtitle">Three thoughtfully designed service levels, each offering a different depth of personalization and support for your Santorini journey.</p>
+    <div class="tiers-grid">
+      <div class="tier">
+        <div class="tier-name">Bronze</div>
+        <h3 class="tier-title">The Essentials</h3>
+        <ul>
+          <li>Essential planning resources</li>
+          <li>Curated experience recommendations</li>
+          <li>Trusted local guidance</li>
+          <li>Email support throughout planning</li>
+        </ul>
+      </div>
+      <div class="tier featured">
+        <div class="tier-badge">Most Popular</div>
+        <div class="tier-name">Silver</div>
+        <h3 class="tier-title">The Personalized</h3>
+        <ul>
+          <li>Personalized 1-on-1 consultation</li>
+          <li>Fully custom itinerary planning</li>
+          <li>Restaurant & activity reservations</li>
+          <li>Insider local recommendations</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-name">Gold</div>
+        <h3 class="tier-title">The Concierge</h3>
+        <ul>
+          <li>Full concierge support</li>
+          <li>Premium planning experience</li>
+          <li>Enhanced on-trip travel guidance</li>
+          <li>Priority access & VIP arrangements</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD FORM -->
+<section class="lead" id="plan">
+  <div class="container">
+    <div class="section-eyebrow">Begin Your Journey</div>
+    <h2 class="section-title">Tell Us About Your Dream Santorini Experience</h2>
+    <p class="section-subtitle">Share a few details and your Santorini Guru will reach out personally to begin designing a journey crafted entirely around you.</p>
+    <form class="lead-form" onsubmit="event.preventDefault(); alert('Thank you! Your Santorini Guru will be in touch within 24 hours.');">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required placeholder="Your name">
+        </div>
+        <div class="form-group full">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label for="dates">Travel Dates</label>
+          <input type="text" id="dates" required placeholder="e.g. June 2026">
+        </div>
+        <div class="form-group">
+          <label for="travelers">Number of Travelers</label>
+          <input type="number" id="travelers" min="1" required placeholder="2">
+        </div>
+        <div class="form-group full">
+          <label for="service">Preferred Service Level</label>
+          <select id="service" required>
+            <option value="">Select a service level</option>
+            <option value="bronze">Bronze — The Essentials</option>
+            <option value="silver">Silver — The Personalized</option>
+            <option value="gold">Gold — The Concierge</option>
+            <option value="unsure">Not sure yet — please advise</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="form-submit">Start Planning My Journey</button>
+      <p class="form-note">Your information is private. We respond within 24 hours.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="section-eyebrow">Your Story Begins Here</div>
+    <h2>Ready to Experience Santorini Your Way?</h2>
+    <p>Let us craft a journey that reflects who you are — thoughtful, personal, and unforgettable. Your Santorini story is waiting.</p>
+    <a href="#plan" class="btn-primary">Start Your Personalized Journey</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="https://i.postimg.cc/wMn1zPLW/myworldguru1.png" alt="My World Guru">
+    </div>
+    <div class="socials">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="Facebook">FB</a>
+      <a href="#" aria-label="Pinterest">PI</a>
+      <a href="#" aria-label="LinkedIn">IN</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 My World Guru (E-Service). All rights reserved.</span>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Legal Information</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('active'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('active')));
+
+  // Header shadow on scroll
+  const header = document.querySelector('.header');
+  window.addEventListener('scroll', () => {
+    header.style.boxShadow = window.scrollY > 20 ? '0 2px 20px rgba(0,0,0,0.06)' : 'none';
+  });
+</script>
+
+</body>
+</html>
